@@ -1,0 +1,21 @@
+/* 全局基础样式：只做布局兜底，配色全部交给 Material Design 3 的 token */
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--mtrl-sys-color-surface);
+  color: var(--mtrl-sys-color-on-surface);
+  font-family: var(--mtrl-ref-typeface-plain, Roboto, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}

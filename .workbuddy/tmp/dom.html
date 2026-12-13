@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme-mode="dark" style="--vueuse-safe-area-top: env(safe-area-inset-top, 0px); --vueuse-safe-area-right: env(safe-area-inset-right, 0px); --vueuse-safe-area-bottom: env(safe-area-inset-bottom, 0px); --vueuse-safe-area-left: env(safe-area-inset-left, 0px);"><head>
+    <script type="module" src="/@id/virtual:vue-devtools-path:overlay.js"></script>
+    <script type="module" src="/@id/virtual:vue-inspector-path:load.js"></script>
+
+    <script type="module" src="/@vite/client"></script>
+
+    <meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linghai Go</title>
+  <link rel="stylesheet" href="http://localhost:5173/@id/virtual:vue-devtools-path:overlay/devtools-overlay.css"><style type="text/css" data-vite-dev-id="/Users/lichenghao/Linghai Go/node_modules/vite-plugin-vue-inspector/src/Overlay.vue?vue&amp;type=style&amp;index=0&amp;scoped=31d1379f&amp;lang.css">
+.vue-inspector-container[data-v-31d1379f] {
+  cursor: pointer;
+  position: fixed;
+  text-align: center;
+  z-index: 2147483647;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.vue-inspector-card[data-v-31d1379f] {
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 5px 8px;
+  border-radius: 4px;
+  text-align: left;
+  color:#e9e9e9;
+  font-size: 14px;
+  background-color:#42b883;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+}
+.vue-inspector-card .tip[data-v-31d1379f] {
+  font-size: 11px;
+  opacity: 0.7;
+}
+.vue-inspector-banner[data-v-31d1379f] {
+  display: none;
+  position: absolute;
+  margin: 0;
+  width: 260px;
+  text-decoration: none;
+}
+.vue-inspector-container:hover .vue-inspector-banner[data-v-31d1379f] {
+  display: block;
+}
+.vue-inspector-container--disabled:hover .vue-inspector-banner[data-v-31d1379f] {
+  display: none;
+}
+.vue-inspector-floats[data-v-31d1379f] {
+  z-index: 2147483647;
+  position: fixed;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.vue-inspector-size-indicator[data-v-31d1379f] {
+  z-index: 2147483646;
+  position: fixed;
+  background-color:#42b88325;
+  border: 1px solid #42b88350;
+  border-radius: 5px;
+  pointer-events: none;
+}
+.vue-inspector-animated[data-v-31d1379f] {
+  transition: all 0.1s ease-in;
+}
+@media (prefers-reduced-motion) {
+.vue-inspector-animated[data-v-31d1379f] {
+    transition: none !important;
+}
+}
+</style><style type="text/css" data-vite-dev-id="/Users/lichenghao/Linghai Go/node_modules/material/dist/styles/base.css">/*! material v3.18.0 | MIT */
+@layer mtrl.preupgrade,mtrl.base,mtrl.utilities,mtrl.text-field,mtrl.badge,mtrl.bottom-app-bar,mtrl.bottom-sheet,mtrl.side-sheet,mtrl.menu,mtrl.slider,mtrl.switch,mtrl.select,mtrl.progress,mtrl.button,mtrl.tabs,mtrl.top-app-bar,mtrl.icon-button,mtrl.button-group,mtrl.fab,mtrl.fab-menu,mtrl.extended-fab,mtrl.card,mtrl.carousel,mtrl.checkbox,mtrl.chips,mtrl.divider,mtrl.dialog,mtrl.drawer,mtrl.loading-indicator,mtrl.split-button,mtrl.radios,mtrl.datepicker,mtrl.timepicker,mtrl.search,mtrl.snackbar,mtrl.navigation-bar,mtrl.navigation-rail,mtrl.list,mtrl.tooltip,mtrl.toolbar;@layer mtrl.base{:where(:root){--mtrl-sys-color-surface-tint: var(--mtrl-sys-color-primary);--mtrl-sys-color-error: #B3261E;--mtrl-sys-color-on-error: #FFFFFF;--mtrl-sys-color-error-container: #F9DEDC;--mtrl-sys-color-on-error-container: #410E0B;--mtrl-sys-color-success: #006b5e;--mtrl-sys-color-on-success: #ffffff;--mtrl-sys-color-warning: #a73a10;--mtrl-sys-color-on-warning: #ffffff;--mtrl-sys-color-info: #375ba9;--mtrl-sys-color-on-info: #ffffff;--mtrl-sys-color-primary: #6750a4;--mtrl-sys-color-on-primary: #ffffff;--mtrl-sys-color-primary-container: #eaddff;--mtrl-sys-color-on-primary-container: #21005d;--mtrl-sys-color-secondary: #625b71;--mtrl-sys-color-on-secondary: #ffffff;--mtrl-sys-color-secondary-container: #e8def8;--mtrl-sys-color-on-secondary-container: #1d192b;--mtrl-sys-color-tertiary: #7d5260;--mtrl-sys-color-on-tertiary: #ffffff;--mtrl-sys-color-tertiary-container: #ffd8e4;--mtrl-sys-color-on-tertiary-container: #31111d;--mtrl-sys-color-primary-fixed: #eaddff;--mtrl-sys-color-primary-fixed-dim: #d0bcff;--mtrl-sys-color-on-primary-fixed: #21005d;--mtrl-sys-color-on-primary-fixed-variant: #4f378b;--mtrl-sys-color-secondary-fixed: #e8def8;--mtrl-sys-color-secondary-fixed-dim: #ccc2dc;--mtrl-sys-color-on-secondary-fixed: #1d192b;--mtrl-sys-color-on-secondary-fixed-variant: #4a4458;--mtrl-sys-color-tertiary-fixed: #ffd8e4;--mtrl-sys-color-tertiary-fixed-dim: #efb8c8;--mtrl-sys-color-on-tertiary-fixed: #31111d;--mtrl-sys-color-on-tertiary-fixed-variant: #633b48;--mtrl-sys-color-surface: #fef7ff;--mtrl-sys-color-surface-dim: #ded8e1;--mtrl-sys-color-surface-bright: #fef7ff;--mtrl-sys-color-surface-variant: #e7e0ec;--mtrl-sys-color-surface-container-lowest: #ffffff;--mtrl-sys-color-surface-container-low: #f7f2fa;--mtrl-sys-color-surface-container: #f3edf7;--mtrl-sys-color-surface-container-high: #ece6f0;--mtrl-sys-color-surface-container-highest: #e6e0e9;--mtrl-sys-color-on-surface: #1d1b20;--mtrl-sys-color-on-surface-variant: #49454f;--mtrl-sys-color-outline: #79747e;--mtrl-sys-color-outline-variant: #cac4d0;--mtrl-sys-color-shadow: #000000;--mtrl-sys-color-scrim: #000000;--mtrl-sys-color-inverse-surface: #322f35;--mtrl-sys-color-inverse-on-surface: #f5eff7;--mtrl-sys-color-inverse-primary: #d0bcff;--mtrl-sys-state-hover-state-layer-opacity: 0.08;--mtrl-sys-state-focus-state-layer-opacity: 0.1;--mtrl-sys-state-pressed-state-layer-opacity: 0.1;--mtrl-sys-state-dragged-state-layer-opacity: 0.16}@media(prefers-color-scheme: dark){:where(:root){--mtrl-sys-color-error: #F2B8B5;--mtrl-sys-color-on-error: #601410;--mtrl-sys-color-error-container: #8C1D18;--mtrl-sys-color-on-error-container: #F9DEDC;--mtrl-sys-color-success: #7ad7c6;--mtrl-sys-color-on-success: #003730;--mtrl-sys-color-warning: #ffb59d;--mtrl-sys-color-on-warning: #5d1800;--mtrl-sys-color-info: #b1c5ff;--mtrl-sys-color-on-info: #002c70;--mtrl-sys-color-primary: #d0bcff;--mtrl-sys-color-on-primary: #381e72;--mtrl-sys-color-primary-container: #4f378b;--mtrl-sys-color-on-primary-container: #eaddff;--mtrl-sys-color-secondary: #ccc2dc;--mtrl-sys-color-on-secondary: #332d41;--mtrl-sys-color-secondary-container: #4a4458;--mtrl-sys-color-on-secondary-container: #e8def8;--mtrl-sys-color-tertiary: #efb8c8;--mtrl-sys-color-on-tertiary: #492532;--mtrl-sys-color-tertiary-container: #633b48;--mtrl-sys-color-on-tertiary-container: #ffd8e4;--mtrl-sys-color-primary-fixed: #eaddff;--mtrl-sys-color-primary-fixed-dim: #d0bcff;--mtrl-sys-color-on-primary-fixed: #21005d;--mtrl-sys-color-on-primary-fixed-variant: #4f378b;--mtrl-sys-color-secondary-fixed: #e8def8;--mtrl-sys-color-secondary-fixed-dim: #ccc2dc;--mtrl-sys-color-on-secondary-fixed: #1d192b;--mtrl-sys-color-on-secondary-fixed-variant: #4a4458;--mtrl-sys-color-tertiary-fixed: #ffd8e4;--mtrl-sys-color-tertiary-fixed-dim: #efb8c8;--mtrl-sys-color-on-tertiary-fixed: #31111d;--mtrl-sys-color-on-tertiary-fixed-variant: #633b48;--mtrl-sys-color-surface: #141218;--mtrl-sys-color-surface-dim: #141218;--mtrl-sys-color-surface-bright: #3b383e;--mtrl-sys-color-surface-variant: #49454f;--mtrl-sys-color-surface-container-lowest: #0f0d13;--mtrl-sys-color-surface-container-low: #1d1b20;--mtrl-sys-color-surface-container: #211f26;--mtrl-sys-color-surface-container-high: #2b2930;--mtrl-sys-color-surface-container-highest: #36343b;--mtrl-sys-color-on-surface: #e6e0e9;--mtrl-sys-color-on-surface-variant: #cac4d0;--mtrl-sys-color-outline: #938f99;--mtrl-sys-color-outline-variant: #49454f;--mtrl-sys-color-shadow: #000000;--mtrl-sys-color-scrim: #000000;--mtrl-sys-color-inverse-surface: #e6e0e9;--mtrl-sys-color-inverse-on-surface: #322f35;--mtrl-sys-color-inverse-primary: #6750a4}}:where(.dark-theme){--mtrl-sys-color-surface-tint: var(--mtrl-sys-color-primary);--mtrl-sys-color-error: #F2B8B5;--mtrl-sys-color-on-error: #601410;--mtrl-sys-color-error-container: #8C1D18;--mtrl-sys-color-on-error-container: #F9DEDC;--mtrl-sys-color-success: #7ad7c6;--mtrl-sys-color-on-success: #003730;--mtrl-sys-color-warning: #ffb59d;--mtrl-sys-color-on-warning: #5d1800;--mtrl-sys-color-info: #b1c5ff;--mtrl-sys-color-on-info: #002c70;--mtrl-sys-color-primary: #d0bcff;--mtrl-sys-color-on-primary: #381e72;--mtrl-sys-color-primary-container: #4f378b;--mtrl-sys-color-on-primary-container: #eaddff;--mtrl-sys-color-secondary: #ccc2dc;--mtrl-sys-color-on-secondary: #332d41;--mtrl-sys-color-secondary-container: #4a4458;--mtrl-sys-color-on-secondary-container: #e8def8;--mtrl-sys-color-tertiary: #efb8c8;--mtrl-sys-color-on-tertiary: #492532;--mtrl-sys-color-tertiary-container: #633b48;--mtrl-sys-color-on-tertiary-container: #ffd8e4;--mtrl-sys-color-primary-fixed: #eaddff;--mtrl-sys-color-primary-fixed-dim: #d0bcff;--mtrl-sys-color-on-primary-fixed: #21005d;--mtrl-sys-color-on-primary-fixed-variant: #4f378b;--mtrl-sys-color-secondary-fixed: #e8def8;--mtrl-sys-color-secondary-fixed-dim: #ccc2dc;--mtrl-sys-color-on-secondary-fixed: #1d192b;--mtrl-sys-color-on-secondary-fixed-variant: #4a4458;--mtrl-sys-color-tertiary-fixed: #ffd8e4;--mtrl-sys-color-tertiary-fixed-dim: #efb8c8;--mtrl-sys-color-on-tertiary-fixed: #31111d;--mtrl-sys-color-on-tertiary-fixed-variant: #633b48;--mtrl-sys-color-surface: #141218;--mtrl-sys-color-surface-dim: #141218;--mtrl-sys-color-surface-bright: #3b383e;--mtrl-sys-color-surface-variant: #49454f;--mtrl-sys-color-surface-container-lowest: #0f0d13;--mtrl-sys-color-surface-container-low: #1d1b20;--mtrl-sys-color-surface-container: #211f26;--mtrl-sys-color-surface-container-high: #2b2930;--mtrl-sys-color-surface-container-highest: #36343b;--mtrl-sys-color-on-surface: #e6e0e9;--mtrl-sys-color-on-surface-variant: #cac4d0;--mtrl-sys-color-outline: #938f99;--mtrl-sys-color-outline-variant: #49454f;--mtrl-sys-color-shadow: #000000;--mtrl-sys-color-scrim: #000000;--mtrl-sys-color-inverse-surface: #e6e0e9;--mtrl-sys-color-inverse-on-surface: #322f35;--mtrl-sys-color-inverse-primary: #6750a4}[data-theme=baseline]{--mtrl-sys-color-surface-tint: var(--mtrl-sys-color-primary);--mtrl-sys-color-error: #B3261E;--mtrl-sys-color-on-error: #FFFFFF;--mtrl-sys-color-error-container: #F9DEDC;--mtrl-sys-color-on-error-container: #410E0B;--mtrl-sys-color-success: #006b5e;--mtrl-sys-color-on-success: #ffffff;--mtrl-sys-color-warning: #a73a10;--mtrl-sys-color-on-warning: #ffffff;--mtrl-sys-color-info: #375ba9;--mtrl-sys-color-on-info: #ffffff;--mtrl-sys-color-primary: #6750a4;--mtrl-sys-color-on-primary: #ffffff;--mtrl-sys-color-primary-container: #eaddff;--mtrl-sys-color-on-primary-container: #21005d;--mtrl-sys-color-secondary: #625b71;--mtrl-sys-color-on-secondary: #ffffff;--mtrl-sys-color-secondary-container: #e8def8;--mtrl-sys-color-on-secondary-container: #1d192b;--mtrl-sys-color-tertiary: #7d5260;--mtrl-sys-color-on-tertiary: #ffffff;--mtrl-sys-color-tertiary-container: #ffd8e4;--mtrl-sys-color-on-tertiary-container: #31111d;--mtrl-sys-color-primary-fixed: #eaddff;--mtrl-sys-color-primary-fixed-dim: #d0bcff;--mtrl-sys-color-on-primary-fixed: #21005d;--mtrl-sys-color-on-primary-fixed-variant: #4f378b;--mtrl-sys-color-secondary-fixed: #e8def8;--mtrl-sys-color-secondary-fixed-dim: #ccc2dc;--mtrl-sys-color-on-secondary-fixed: #1d192b;--mtrl-sys-color-on-secondary-fixed-variant: #4a4458;--mtrl-sys-color-tertiary-fixed: #ffd8e4;--mtrl-sys-color-tertiary-fixed-dim: #efb8c8;--mtrl-sys-color-on-tertiary-fixed: #31111d;--mtrl-sys-color-on-tertiary-fixed-variant: #633b48;--mtrl-sys-color-surface: #fef7ff;--mtrl-sys-color-surface-dim: #ded8e1;--mtrl-sys-color-surface-bright: #fef7ff;--mtrl-sys-color-surface-variant: #e7e0ec;--mtrl-sys-color-surface-container-lowest: #ffffff;--mtrl-sys-color-surface-container-low: #f7f2fa;--mtrl-sys-color-surface-container: #f3edf7;--mtrl-sys-color-surface-container-high: #ece6f0;--mtrl-sys-color-surface-container-highest: #e6e0e9;--mtrl-sys-color-on-surface: #1d1b20;--mtrl-sys-color-on-surface-variant: #49454f;--mtrl-sys-color-outline: #79747e;--mtrl-sys-color-outline-variant: #cac4d0;--mtrl-sys-color-shadow: #000000;--mtrl-sys-color-scrim: #000000;--mtrl-sys-color-inverse-surface: #322f35;--mtrl-sys-color-inverse-on-surface: #f5eff7;--mtrl-sys-color-inverse-primary: #d0bcff;--mtrl-sys-state-hover-state-layer-opacity: 0.08;--mtrl-sys-state-focus-state-layer-opacity: 0.1;--mtrl-sys-state-pressed-state-layer-opacity: 0.1;--mtrl-sys-state-dragged-state-layer-opacity: 0.16}[data-theme=baseline][data-theme-mode=dark]{--mtrl-sys-color-error: #F2B8B5;--mtrl-sys-color-on-error: #601410;--mtrl-sys-color-error-container: #8C1D18;--mtrl-sys-color-on-error-container: #F9DEDC;--mtrl-sys-color-success: #7ad7c6;--mtrl-sys-color-on-success: #003730;--mtrl-sys-color-warning: #ffb59d;--mtrl-sys-color-on-warning: #5d1800;--mtrl-sys-color-info: #b1c5ff;--mtrl-sys-color-on-info: #002c70;--mtrl-sys-color-primary: #d0bcff;--mtrl-sys-color-on-primary: #381e72;--mtrl-sys-color-primary-container: #4f378b;--mtrl-sys-color-on-primary-container: #eaddff;--mtrl-sys-color-secondary: #ccc2dc;--mtrl-sys-color-on-secondary: #332d41;--mtrl-sys-color-secondary-container: #4a4458;--mtrl-sys-color-on-secondary-container: #e8def8;--mtrl-sys-color-tertiary: #efb8c8;--mtrl-sys-color-on-tertiary: #492532;--mtrl-sys-color-tertiary-container: #633b48;--mtrl-sys-color-on-tertiary-container: #ffd8e4;--mtrl-sys-color-primary-fixed: #eaddff;--mtrl-sys-color-primary-fixed-dim: #d0bcff;--mtrl-sys-color-on-primary-fixed: #21005d;--mtrl-sys-color-on-primary-fixed-variant: #4f378b;--mtrl-sys-color-secondary-fixed: #e8def8;--mtrl-sys-color-secondary-fixed-dim: #ccc2dc;--mtrl-sys-color-on-secondary-fixed: #1d192b;--mtrl-sys-color-on-secondary-fixed-variant: #4a4458;--mtrl-sys-color-tertiary-fixed: #ffd8e4;--mtrl-sys-color-tertiary-fixed-dim: #efb8c8;--mtrl-sys-color-on-tertiary-fixed: #31111d;--mtrl-sys-color-on-tertiary-fixed-variant: #633b48;--mtrl-sys-color-surface: #141218;--mtrl-sys-color-surface-dim: #141218;--mtrl-sys-color-surface-bright: #3b383e;--mtrl-sys-color-surface-variant: #49454f;--mtrl-sys-color-surface-container-lowest: #0f0d13;--mtrl-sys-color-surface-container-low: #1d1b20;--mtrl-sys-color-surface-container: #211f26;--mtrl-sys-color-surface-container-high: #2b2930;--mtrl-sys-color-surface-container-highest: #36343b;--mtrl-sys-color-on-surface: #e6e0e9;--mtrl-sys-color-on-surface-variant: #cac4d0;--mtrl-sys-color-outline: #938f99;--mtrl-sys-color-outline-variant: #49454f;--mtrl-sys-color-shadow: #000000;--mtrl-sys-color-scrim: #000000;--mtrl-sys-color-inverse-surface: #e6e0e9;--mtrl-sys-color-inverse-on-surface: #322f35;--mtrl-sys-color-inverse-primary: #6750a4}@media(prefers-contrast: more){:is([data-theme=baseline],:root:not([data-theme])):not([data-theme-contrast]):not([data-theme-mode=dark])[data-theme]{--mtrl-sys-color-success: #00332c;--mtrl-sys-color-warning: #561600;--mtrl-sys-color-info: #002867;--mtrl-sys-color-error: #600004;--mtrl-sys-color-error-container: #98000a;--mtrl-sys-color-on-error-container: #ffffff;--mtrl-sys-color-primary: #312259;--mtrl-sys-color-primary-container: #4f4078;--mtrl-sys-color-on-primary-container: #ffffff;--mtrl-sys-color-secondary: #2f293d;--mtrl-sys-color-secondary-container: #4c465b;--mtrl-sys-color-on-secondary-container: #ffffff;--mtrl-sys-color-tertiary: #44212e;--mtrl-sys-color-tertiary-container: #653d4b;--mtrl-sys-color-on-tertiary-container: #ffffff;--mtrl-sys-color-primary-fixed: #4f4078;--mtrl-sys-color-primary-fixed-dim: #382960;--mtrl-sys-color-on-primary-fixed: #ffffff;--mtrl-sys-color-on-primary-fixed-variant: #ffffff;--mtrl-sys-color-secondary-fixed: #4c465b;--mtrl-sys-color-secondary-fixed-dim: #353043;--mtrl-sys-color-on-secondary-fixed: #ffffff;--mtrl-sys-color-on-secondary-fixed-variant: #ffffff;--mtrl-sys-color-tertiary-fixed: #653d4b;--mtrl-sys-color-tertiary-fixed-dim: #4c2734;--mtrl-sys-color-on-tertiary-fixed: #ffffff;--mtrl-sys-color-on-tertiary-fixed-variant: #ffffff;--mtrl-sys-color-surface: #fdf7ff;--mtrl-sys-color-surface-dim: #bcb7bf;--mtrl-sys-color-surface-bright: #fdf7ff;--mtrl-sys-color-surface-variant: #e7e0eb;--mtrl-sys-color-surface-container-low: #f5eff7;--mtrl-sys-color-surface-container: #e6e0e9;--mtrl-sys-color-surface-container-high: #d8d2da;--mtrl-sys-color-surface-container-highest: #cac5cc;--mtrl-sys-color-on-surface: #000000;--mtrl-sys-color-on-surface-variant: #000000;--mtrl-sys-color-outline: #2e2b33;--mtrl-sys-color-outline-variant: #4b4851;--mtrl-sys-color-inverse-on-surface: #ffffff;--mtrl-sys-color-inverse-primary: #cfbdfe}}@media(prefers-contrast: more)and (not (prefers-color-scheme: dark)){:is([data-theme=baseline],:root:not([data-theme])):not([data-theme-contrast]):root:not([data-theme]):not(.dark-theme){--mtrl-sys-color-success: #00332c;--mtrl-sys-color-warning: #561600;--mtrl-sys-color-info: #002867;--mtrl-sys-color-error: #600004;--mtrl-sys-color-error-container: #98000a;--mtrl-sys-color-on-error-container: #ffffff;--mtrl-sys-color-primary: #312259;--mtrl-sys-color-primary-container: #4f4078;--mtrl-sys-color-on-primary-container: #ffffff;--mtrl-sys-color-secondary: #2f293d;--mtrl-sys-color-secondary-container: #4c465b;--mtrl-sys-color-on-secondary-container: #ffffff;--mtrl-sys-color-tertiary: #44212e;--mtrl-sys-color-tertiary-container: #653d4b;--mtrl-sys-color-on-tertiary-container: #ffffff;--mtrl-sys-color-primary-fixed: #4f4078;--mtrl-sys-color-primary-fixed-dim: #382960;--mtrl-sys-color-on-primary-fixed: #ffffff;--mtrl-sys-color-on-primary-fixed-variant: #ffffff;--mtrl-sys-color-secondary-fixed: #4c465b;--mtrl-sys-color-secondary-fixed-dim: #353043;--mtrl-sys-color-on-secondary-fixed: #ffffff;--mtrl-sys-color-on-secondary-fixed-variant: #ffffff;--mtrl-sys-color-tertiary-fixed: #653d4b;--mtrl-sys-color-tertiary-fixed-dim: #4c2734;--mtrl-sys-color-on-tertiary-fixed: #ffffff;--mtrl-sys-color-on-tertiary-fixed-variant: #ffffff;--mtrl-sys-color-surface: #fdf7ff;--mtrl-sys-color-surface-dim: #bcb7bf;--mtrl-sys-color-surface-bright: #fdf7ff;--mtrl-sys-color-surface-variant: #e7e0eb;--mtrl-sys-color-surface-container-low: #f5eff7;--mtrl-sys-color-surface-container: #e6e0e9;--mtrl-sys-color-surface-container-high: #d8d2da;--mtrl-sys-color-surface-container-highest: #cac5cc;--mtrl-sys-color-on-surface: #000000;--mtrl-sys-color-on-surface-variant: #000000;--mtrl-sys-color-outline: #2e2b33;--mtrl-sys-color-outline-variant: #4b4851;--mtrl-sys-color-inverse-on-surface: #ffffff;--mtrl-sys-color-inverse-primary: #cfbdfe}}@media(prefers-contrast: more){:is([data-theme=baseline],:root:not([data-theme])):not([data-theme-contrast])[data-theme][data-theme-mode=dark],:is([data-theme=baseline],:root:not([data-theme])):not([data-theme-contrast]):root:not([data-theme]).dark-theme{--mtrl-sys-color-success: #b0ffef;--mtrl-sys-color-on-success: #000000;--mtrl-sys-color-warning: #ffece7;--mtrl-sys-color-on-warning: #000000;--mtrl-sys-color-info: #edefff;--mtrl-sys-color-on-info: #000000;--mtrl-sys-color-error: #ffece9;--mtrl-sys-color-on-error: #000000;--mtrl-sys-color-error-container: #ffaea4;--mtrl-sys-color-on-error-container: #220001;--mtrl-sys-color-primary: #f5edff;--mtrl-sys-color-on-primary: #000000;--mtrl-sys-color-primary-container: #cbb9fa;--mtrl-sys-color-on-primary-container: #0f0033;--mtrl-sys-color-secondary: #f5edff;--mtrl-sys-color-on-secondary: #000000;--mtrl-sys-color-secondary-container: #c8bed8;--mtrl-sys-color-on-secondary-container: #0d081a;--mtrl-sys-color-tertiary: #ffebef;--mtrl-sys-color-on-tertiary: #000000;--mtrl-sys-color-tertiary-container: #eab4c4;--mtrl-sys-color-on-tertiary-container: #1d030d;--mtrl-sys-color-primary-fixed: #e9ddff;--mtrl-sys-color-primary-fixed-dim: #cfbdfe;--mtrl-sys-color-on-primary-fixed: #000000;--mtrl-sys-color-on-primary-fixed-variant: #16033d;--mtrl-sys-color-secondary-fixed: #e8def9;--mtrl-sys-color-on-secondary-fixed: #000000;--mtrl-sys-color-on-secondary-fixed-variant: #130e20;--mtrl-sys-color-tertiary-fixed: #ffd9e3;--mtrl-sys-color-tertiary-fixed-dim: #eeb8c8;--mtrl-sys-color-on-tertiary-fixed: #000000;--mtrl-sys-color-on-tertiary-fixed-variant: #240713;--mtrl-sys-color-surface-bright: #524f55;--mtrl-sys-color-surface-variant: #49454e;--mtrl-sys-color-surface-container-lowest: #000000;--mtrl-sys-color-surface-container-low: #211f24;--mtrl-sys-color-surface-container: #322f35;--mtrl-sys-color-surface-container-high: #3d3a41;--mtrl-sys-color-surface-container-highest: #48464c;--mtrl-sys-color-on-surface: #ffffff;--mtrl-sys-color-on-surface-variant: #ffffff;--mtrl-sys-color-outline: #f4eef9;--mtrl-sys-color-outline-variant: #c6c0cb;--mtrl-sys-color-inverse-on-surface: #000000;--mtrl-sys-color-inverse-primary: #4e3f77}}@media(prefers-contrast: more)and (prefers-color-scheme: dark){:is([data-theme=baseline],:root:not([data-theme])):not([data-theme-contrast]):root:not([data-theme]):not(.dark-theme){--mtrl-sys-color-success: #b0ffef;--mtrl-sys-color-on-success: #000000;--mtrl-sys-color-warning: #ffece7;--mtrl-sys-color-on-warning: #000000;--mtrl-sys-color-info: #edefff;--mtrl-sys-color-on-info: #000000;--mtrl-sys-color-error: #ffece9;--mtrl-sys-color-on-error: #000000;--mtrl-sys-color-error-container: #ffaea4;--mtrl-sys-color-on-error-container: #220001;--mtrl-sys-color-primary: #f5edff;--mtrl-sys-color-on-primary: #000000;--mtrl-sys-color-primary-container: #cbb9fa;--mtrl-sys-color-on-primary-container: #0f0033;--mtrl-sys-color-secondary: #f5edff;--mtrl-sys-color-on-secondary: #000000;--mtrl-sys-color-secondary-container: #c8bed8;--mtrl-sys-color-on-secondary-container: #0d081a;--mtrl-sys-color-tertiary: #ffebef;--mtrl-sys-color-on-tertiary: #000000;--mtrl-sys-color-tertiary-container: #eab4c4;--mtrl-sys-color-on-tertiary-container: #1d030d;--mtrl-sys-color-primary-fixed: #e9ddff;--mtrl-sys-color-primary-fixed-dim: #cfbdfe;--mtrl-sys-color-on-primary-fixed: #000000;--mtrl-sys-color-on-primary-fixed-variant: #16033d;--mtrl-sys-color-secondary-fixed: #e8def9;--mtrl-sys-color-on-secondary-fixed: #000000;--mtrl-sys-color-on-secondary-fixed-variant: #130e20;--mtrl-sys-color-tertiary-fixed: #ffd9e3;--mtrl-sys-color-tertiary-fixed-dim: #eeb8c8;--mtrl-sys-color-on-tertiary-fixed: #000000;--mtrl-sys-color-on-tertiary-fixed-variant: #240713;--mtrl-sys-color-surface-bright: #524f55;--mtrl-sys-color-surface-variant: #49454e;--mtrl-sys-color-surface-container-lowest: #000000;--mtrl-sys-color-surface-container-low: #211f24;--mtrl-sys-color-surface-container: #322f35;--mtrl-sys-color-surface-container-high: #3d3a41;--mtrl-sys-color-surface-container-highest: #48464c;--mtrl-sys-color-on-surface: #ffffff;--mtrl-sys-color-on-surface-variant: #ffffff;--mtrl-sys-color-outline: #f4eef9;--mtrl-sys-color-outline-variant: #c6c0cb;--mtrl-sys-color-inverse-on-surface: #000000;--mtrl-sys-color-inverse-primary: #4e3f77}}@property --mtrl-density{syntax:"<integer>";inherits:true;initial-value:0}:root{--mtrl-ref-typeface-brand: Roboto, sans-serif;--mtrl-ref-typeface-plain: Roboto, sans-serif;--mtrl-sys-shape-corner-none: 0;--mtrl-sys-shape-corner-extra-small: 4px;--mtrl-sys-shape-corner-small: 8px;--mtrl-sys-shape-corner-medium: 12px;--mtrl-sys-shape-corner-large: 16px;--mtrl-sys-shape-corner-large-increased: 20px;--mtrl-sys-shape-corner-extra-large: 28px;--mtrl-sys-shape-corner-extra-large-increased: 32px;--mtrl-sys-shape-corner-extra-extra-large: 48px;--mtrl-sys-shape-corner-full: 9999px;--mtrl-sys-typescale-body-medium-font: var(--mtrl-ref-typeface-plain);--mtrl-sys-typescale-body-medium-font-size: 14px;--mtrl-sys-typescale-body-medium-line-height: 20px}.mtrl-density--1{--mtrl-density: -1}.mtrl-density--2{--mtrl-density: -2}.mtrl-density--3{--mtrl-density: -3}.mtrl-density--4{--mtrl-density: -4}.mtrl-density--5{--mtrl-density: -5}*,*::before,*::after{box-sizing:border-box}html,body,h1,h2,h3,h4,h5,h6,p,figure,blockquote,dl,dd{margin:0;padding:0}body{min-height:100vh;text-rendering:optimizeSpeed;line-height:1.5}img,picture{max-width:100%;display:block}input,button,textarea,select{font:inherit}@media(prefers-reduced-motion: reduce){html:focus-within{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-property:opacity,color,background-color,border-color,box-shadow,visibility !important;scroll-behavior:auto !important}}button{background:rgba(0,0,0,0);border:none;cursor:pointer;padding:0}ul,ol{list-style:none;margin:0;padding:0}a{text-decoration:none;color:inherit}table{border-collapse:collapse;border-spacing:0}.mtrl-ripple{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:0}.mtrl-ripple-wave{position:absolute;border-radius:50%;background-color:currentColor;opacity:0;transform:scale(0);pointer-events:none;will-change:transform,opacity;transition:opacity .4s cubic-bezier(0.4, 0, 0.2, 1)}.mtrl-ripple-wave.active{animation:mtrl-ripple-expand .4s cubic-bezier(0.4, 0, 0.2, 1) both;opacity:.1}.mtrl-ripple-wave.fade-out{opacity:0}@keyframes mtrl-ripple-expand{from{transform:scale(0)}to{transform:scale(1)}}@media(prefers-reduced-motion: reduce){.mtrl-ripple-wave.active{animation:none;transform:scale(1)}.mtrl-ripple-wave{transition:none}}[data-ripple]{position:relative;overflow:hidden}[data-ripple]::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;z-index:0;pointer-events:none}[data-ripple][data-ripple=light]::after{background-color:hsla(0,0%,100%,.3)}[data-ripple][data-ripple=dark]::after{background-color:rgba(0,0,0,.1)}[data-ripple]>*{position:relative;z-index:1}body{margin:0;padding:0;background-color:var(--mtrl-sys-color-surface);color:var(--mtrl-sys-color-on-surface);font-family:var(--mtrl-sys-typescale-body-medium-font);font-size:var(--mtrl-sys-typescale-body-medium-font-size);line-height:var(--mtrl-sys-typescale-body-medium-line-height);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;transition:background-color 100ms cubic-bezier(0.2, 0, 0, 1),color 100ms cubic-bezier(0.2, 0, 0, 1)}html{scroll-behavior:smooth}@media(prefers-reduced-motion: reduce){html{scroll-behavior:auto}}*,*::before,*::after{box-sizing:border-box}}
+</style><style type="text/css" data-vite-dev-id="/Users/lichenghao/Linghai Go/node_modules/material/dist/styles/typography.css">/*! material v3.18.0 | MIT */
+@layer mtrl.preupgrade,mtrl.base,mtrl.utilities,mtrl.text-field,mtrl.badge,mtrl.bottom-app-bar,mtrl.bottom-sheet,mtrl.side-sheet,mtrl.menu,mtrl.slider,mtrl.switch,mtrl.select,mtrl.progress,mtrl.button,mtrl.tabs,mtrl.top-app-bar,mtrl.icon-button,mtrl.button-group,mtrl.fab,mtrl.fab-menu,mtrl.extended-fab,mtrl.card,mtrl.carousel,mtrl.checkbox,mtrl.chips,mtrl.divider,mtrl.dialog,mtrl.drawer,mtrl.loading-indicator,mtrl.split-button,mtrl.radios,mtrl.datepicker,mtrl.timepicker,mtrl.search,mtrl.snackbar,mtrl.navigation-bar,mtrl.navigation-rail,mtrl.list,mtrl.tooltip,mtrl.toolbar;@layer mtrl.base{:root{--mtrl-sys-typescale-display-large-font: var(--mtrl-ref-typeface-brand);--mtrl-sys-typescale-display-large-font-size: 57px;--mtrl-sys-typescale-display-large-line-height: 64px;--mtrl-sys-typescale-display-large-letter-spacing: -0.25px;--mtrl-sys-typescale-display-large-font-weight: 400;--mtrl-sys-typescale-display-medium-font: var(--mtrl-ref-typeface-brand);--mtrl-sys-typescale-display-medium-font-size: 45px;--mtrl-sys-typescale-display-medium-line-height: 52px;--mtrl-sys-typescale-display-medium-letter-spacing: 0;--mtrl-sys-typescale-display-medium-font-weight: 400;--mtrl-sys-typescale-display-small-font: var(--mtrl-ref-typeface-brand);--mtrl-sys-typescale-display-small-font-size: 36px;--mtrl-sys-typescale-display-small-line-height: 44px;--mtrl-sys-typescale-display-small-letter-spacing: 0;--mtrl-sys-typescale-display-small-font-weight: 400;--mtrl-sys-typescale-headline-large-font: var(--mtrl-ref-typeface-brand);--mtrl-sys-typescale-headline-large-font-size: 32px;--mtrl-sys-typescale-headline-large-line-height: 40px;--mtrl-sys-typescale-headline-large-letter-spacing: 0;--mtrl-sys-typescale-headline-large-font-weight: 400;--mtrl-sys-typescale-headline-medium-font: var(--mtrl-ref-typeface-brand);--mtrl-sys-typescale-headline-medium-font-size: 28px;--mtrl-sys-typescale-headline-medium-line-height: 36px;--mtrl-sys-typescale-headline-medium-letter-spacing: 0;--mtrl-sys-typescale-headline-medium-font-weight: 400;--mtrl-sys-typescale-headline-small-font: var(--mtrl-ref-typeface-brand);--mtrl-sys-typescale-headline-small-font-size: 24px;--mtrl-sys-typescale-headline-small-line-height: 32px;--mtrl-sys-typescale-headline-small-letter-spacing: 0;--mtrl-sys-typescale-headline-small-font-weight: 400;--mtrl-sys-typescale-title-large-font: var(--mtrl-ref-typeface-brand);--mtrl-sys-typescale-title-large-font-size: 22px;--mtrl-sys-typescale-title-large-line-height: 28px;--mtrl-sys-typescale-title-large-letter-spacing: 0;--mtrl-sys-typescale-title-large-font-weight: 400;--mtrl-sys-typescale-title-medium-font: var(--mtrl-ref-typeface-brand);--mtrl-sys-typescale-title-medium-font-size: 16px;--mtrl-sys-typescale-title-medium-line-height: 24px;--mtrl-sys-typescale-title-medium-letter-spacing: 0.15px;--mtrl-sys-typescale-title-medium-font-weight: 500;--mtrl-sys-typescale-title-small-font: var(--mtrl-ref-typeface-brand);--mtrl-sys-typescale-title-small-font-size: 14px;--mtrl-sys-typescale-title-small-line-height: 20px;--mtrl-sys-typescale-title-small-letter-spacing: 0.1px;--mtrl-sys-typescale-title-small-font-weight: 500;--mtrl-sys-typescale-body-large-font: var(--mtrl-ref-typeface-plain);--mtrl-sys-typescale-body-large-font-size: 16px;--mtrl-sys-typescale-body-large-line-height: 24px;--mtrl-sys-typescale-body-large-letter-spacing: 0.5px;--mtrl-sys-typescale-body-large-font-weight: 400;--mtrl-sys-typescale-body-medium-font: var(--mtrl-ref-typeface-plain);--mtrl-sys-typescale-body-medium-font-size: 14px;--mtrl-sys-typescale-body-medium-line-height: 20px;--mtrl-sys-typescale-body-medium-letter-spacing: 0.25px;--mtrl-sys-typescale-body-medium-font-weight: 400;--mtrl-sys-typescale-body-small-font: var(--mtrl-ref-typeface-plain);--mtrl-sys-typescale-body-small-font-size: 12px;--mtrl-sys-typescale-body-small-line-height: 16px;--mtrl-sys-typescale-body-small-letter-spacing: 0.4px;--mtrl-sys-typescale-body-small-font-weight: 400;--mtrl-sys-typescale-label-large-font: var(--mtrl-ref-typeface-plain);--mtrl-sys-typescale-label-large-font-size: 14px;--mtrl-sys-typescale-label-large-line-height: 20px;--mtrl-sys-typescale-label-large-letter-spacing: 0.1px;--mtrl-sys-typescale-label-large-font-weight: 500;--mtrl-sys-typescale-label-medium-font: var(--mtrl-ref-typeface-plain);--mtrl-sys-typescale-label-medium-font-size: 12px;--mtrl-sys-typescale-label-medium-line-height: 16px;--mtrl-sys-typescale-label-medium-letter-spacing: 0.5px;--mtrl-sys-typescale-label-medium-font-weight: 500;--mtrl-sys-typescale-label-small-font: var(--mtrl-ref-typeface-plain);--mtrl-sys-typescale-label-small-font-size: 11px;--mtrl-sys-typescale-label-small-line-height: 16px;--mtrl-sys-typescale-label-small-letter-spacing: 0.5px;--mtrl-sys-typescale-label-small-font-weight: 500}.mtrl-display-large{font-family:var(--mtrl-sys-typescale-display-large-font);font-size:var(--mtrl-sys-typescale-display-large-font-size);line-height:var(--mtrl-sys-typescale-display-large-line-height);letter-spacing:var(--mtrl-sys-typescale-display-large-letter-spacing);font-weight:var(--mtrl-sys-typescale-display-large-font-weight)}.mtrl-display-medium{font-family:var(--mtrl-sys-typescale-display-medium-font);font-size:var(--mtrl-sys-typescale-display-medium-font-size);line-height:var(--mtrl-sys-typescale-display-medium-line-height);letter-spacing:var(--mtrl-sys-typescale-display-medium-letter-spacing);font-weight:var(--mtrl-sys-typescale-display-medium-font-weight)}.mtrl-display-small{font-family:var(--mtrl-sys-typescale-display-small-font);font-size:var(--mtrl-sys-typescale-display-small-font-size);line-height:var(--mtrl-sys-typescale-display-small-line-height);letter-spacing:var(--mtrl-sys-typescale-display-small-letter-spacing);font-weight:var(--mtrl-sys-typescale-display-small-font-weight)}.mtrl-headline-large{font-family:var(--mtrl-sys-typescale-headline-large-font);font-size:var(--mtrl-sys-typescale-headline-large-font-size);line-height:var(--mtrl-sys-typescale-headline-large-line-height);letter-spacing:var(--mtrl-sys-typescale-headline-large-letter-spacing);font-weight:var(--mtrl-sys-typescale-headline-large-font-weight)}.mtrl-headline-medium{font-family:var(--mtrl-sys-typescale-headline-medium-font);font-size:var(--mtrl-sys-typescale-headline-medium-font-size);line-height:var(--mtrl-sys-typescale-headline-medium-line-height);letter-spacing:var(--mtrl-sys-typescale-headline-medium-letter-spacing);font-weight:var(--mtrl-sys-typescale-headline-medium-font-weight)}.mtrl-headline-small{font-family:var(--mtrl-sys-typescale-headline-small-font);font-size:var(--mtrl-sys-typescale-headline-small-font-size);line-height:var(--mtrl-sys-typescale-headline-small-line-height);letter-spacing:var(--mtrl-sys-typescale-headline-small-letter-spacing);font-weight:var(--mtrl-sys-typescale-headline-small-font-weight)}.mtrl-title-large{font-family:var(--mtrl-sys-typescale-title-large-font);font-size:var(--mtrl-sys-typescale-title-large-font-size);line-height:var(--mtrl-sys-typescale-title-large-line-height);letter-spacing:var(--mtrl-sys-typescale-title-large-letter-spacing);font-weight:var(--mtrl-sys-typescale-title-large-font-weight)}.mtrl-title-medium{font-family:var(--mtrl-sys-typescale-title-medium-font);font-size:var(--mtrl-sys-typescale-title-medium-font-size);line-height:var(--mtrl-sys-typescale-title-medium-line-height);letter-spacing:var(--mtrl-sys-typescale-title-medium-letter-spacing);font-weight:var(--mtrl-sys-typescale-title-medium-font-weight)}.mtrl-title-small{font-family:var(--mtrl-sys-typescale-title-small-font);font-size:var(--mtrl-sys-typescale-title-small-font-size);line-height:var(--mtrl-sys-typescale-title-small-line-height);letter-spacing:var(--mtrl-sys-typescale-title-small-letter-spacing);font-weight:var(--mtrl-sys-typescale-title-small-font-weight)}.mtrl-body-large{font-family:var(--mtrl-sys-typescale-body-large-font);font-size:var(--mtrl-sys-typescale-body-large-font-size);line-height:var(--mtrl-sys-typescale-body-large-line-height);letter-spacing:var(--mtrl-sys-typescale-body-large-letter-spacing);font-weight:var(--mtrl-sys-typescale-body-large-font-weight)}.mtrl-body-medium{font-family:var(--mtrl-sys-typescale-body-medium-font);font-size:var(--mtrl-sys-typescale-body-medium-font-size);line-height:var(--mtrl-sys-typescale-body-medium-line-height);letter-spacing:var(--mtrl-sys-typescale-body-medium-letter-spacing);font-weight:var(--mtrl-sys-typescale-body-medium-font-weight)}.mtrl-body-small{font-family:var(--mtrl-sys-typescale-body-small-font);font-size:var(--mtrl-sys-typescale-body-small-font-size);line-height:var(--mtrl-sys-typescale-body-small-line-height);letter-spacing:var(--mtrl-sys-typescale-body-small-letter-spacing);font-weight:var(--mtrl-sys-typescale-body-small-font-weight)}.mtrl-label-large{font-family:var(--mtrl-sys-typescale-label-large-font);font-size:var(--mtrl-sys-typescale-label-large-font-size);line-height:var(--mtrl-sys-typescale-label-large-line-height);letter-spacing:var(--mtrl-sys-typescale-label-large-letter-spacing);font-weight:var(--mtrl-sys-typescale-label-large-font-weight)}.mtrl-label-medium{font-family:var(--mtrl-sys-typescale-label-medium-font);font-size:var(--mtrl-sys-typescale-label-medium-font-size);line-height:var(--mtrl-sys-typescale-label-medium-line-height);letter-spacing:var(--mtrl-sys-typescale-label-medium-letter-spacing);font-weight:var(--mtrl-sys-typescale-label-medium-font-weight)}.mtrl-label-small{font-family:var(--mtrl-sys-typescale-label-small-font);font-size:var(--mtrl-sys-typescale-label-small-font-size);line-height:var(--mtrl-sys-typescale-label-small-line-height);letter-spacing:var(--mtrl-sys-typescale-label-small-letter-spacing);font-weight:var(--mtrl-sys-typescale-label-small-font-weight)}.mtrl-text-center{text-align:center}.mtrl-text-left{text-align:left}.mtrl-text-right{text-align:right}.mtrl-font-thin{font-weight:100}.mtrl-font-light{font-weight:300}.mtrl-font-regular{font-weight:400}.mtrl-font-medium{font-weight:500}.mtrl-font-bold{font-weight:700}.mtrl-truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mtrl-truncate-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mtrl-truncate-3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}h1{font-family:var(--mtrl-sys-typescale-headline-large-font);font-size:var(--mtrl-sys-typescale-headline-large-font-size);line-height:var(--mtrl-sys-typescale-headline-large-line-height);letter-spacing:var(--mtrl-sys-typescale-headline-large-letter-spacing);font-weight:var(--mtrl-sys-typescale-headline-large-font-weight);margin-bottom:.5em}h2{font-family:var(--mtrl-sys-typescale-headline-medium-font);font-size:var(--mtrl-sys-typescale-headline-medium-font-size);line-height:var(--mtrl-sys-typescale-headline-medium-line-height);letter-spacing:var(--mtrl-sys-typescale-headline-medium-letter-spacing);font-weight:var(--mtrl-sys-typescale-headline-medium-font-weight);margin-bottom:.5em}h3{font-family:var(--mtrl-sys-typescale-headline-small-font);font-size:var(--mtrl-sys-typescale-headline-small-font-size);line-height:var(--mtrl-sys-typescale-headline-small-line-height);letter-spacing:var(--mtrl-sys-typescale-headline-small-letter-spacing);font-weight:var(--mtrl-sys-typescale-headline-small-font-weight);margin-bottom:.5em}h4{font-family:var(--mtrl-sys-typescale-title-large-font);font-size:var(--mtrl-sys-typescale-title-large-font-size);line-height:var(--mtrl-sys-typescale-title-large-line-height);letter-spacing:var(--mtrl-sys-typescale-title-large-letter-spacing);font-weight:var(--mtrl-sys-typescale-title-large-font-weight);margin-bottom:.5em}h5{font-family:var(--mtrl-sys-typescale-title-medium-font);font-size:var(--mtrl-sys-typescale-title-medium-font-size);line-height:var(--mtrl-sys-typescale-title-medium-line-height);letter-spacing:var(--mtrl-sys-typescale-title-medium-letter-spacing);font-weight:var(--mtrl-sys-typescale-title-medium-font-weight);margin-bottom:.5em}h6{font-family:var(--mtrl-sys-typescale-title-small-font);font-size:var(--mtrl-sys-typescale-title-small-font-size);line-height:var(--mtrl-sys-typescale-title-small-line-height);letter-spacing:var(--mtrl-sys-typescale-title-small-letter-spacing);font-weight:var(--mtrl-sys-typescale-title-small-font-weight);margin-bottom:.5em}p{font-family:var(--mtrl-sys-typescale-body-medium-font);font-size:var(--mtrl-sys-typescale-body-medium-font-size);line-height:var(--mtrl-sys-typescale-body-medium-line-height);letter-spacing:var(--mtrl-sys-typescale-body-medium-letter-spacing);font-weight:var(--mtrl-sys-typescale-body-medium-font-weight);margin-bottom:1em}}
+</style><style type="text/css" data-vite-dev-id="/Users/lichenghao/Linghai Go/src/styles/main.css">/* 全局基础样式：只做布局兜底，配色全部交给 Material Design 3 的 token */
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--mtrl-sys-color-surface);
+  color: var(--mtrl-sys-color-on-surface);
+  font-family: var(--mtrl-ref-typeface-plain, Roboto, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+</style><style type="text/css" data-vite-dev-id="/Users/lichenghao/Linghai Go/src/components/NavDrawer.vue?vue&amp;type=style&amp;index=0&amp;scoped=1bd1924c&amp;lang.css">
+m-navigation-drawer[data-v-1bd1924c] {
+  height: 100%;
+  flex: none;
+}
+
+/* 标准抽屉收起时彻底让位，把宽度还给内容区 */
+m-navigation-drawer.is-docked-closed[data-v-1bd1924c] {
+  display: none;
+}
+</style><style type="text/css" data-vite-dev-id="/Users/lichenghao/Linghai Go/src/assets/disconnect.vue?vue&amp;type=style&amp;index=0&amp;scoped=120cb440&amp;lang.css">
+.disconnect[data-v-120cb440] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  /* 四周留白，窄屏也不会贴边 */
+  padding: 32px 24px;
+  text-align: center;
+  background: var(--mtrl-sys-color-surface);
+  color: var(--mtrl-sys-color-on-surface);
+}
+.badge[data-v-120cb440] {
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 28px;
+  border-radius: var(--mtrl-sys-shape-corner-full);
+  background: var(--mtrl-sys-color-error-container);
+  color: var(--mtrl-sys-color-on-error-container);
+}
+.badge svg[data-v-120cb440] {
+  width: 60px;
+  height: 60px;
+}
+.title[data-v-120cb440] {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.description[data-v-120cb440] {
+  /* 灰色 + 粗体：既要弱化，又要在背景上看清楚 */
+  margin: 12px 0 0;
+  max-width: 34em;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  font-weight: 600;
+  /* 换成两行时均分，别出现最后一行只剩三个字 */
+  text-wrap: balance;
+  color: var(--mtrl-sys-color-on-surface-variant);
+}
+
+/* 原始报错：等宽字体，方便一眼看出是 403 还是超时 */
+.detail[data-v-120cb440] {
+  margin-top: 20px;
+  max-width: 46em;
+  padding: 8px 12px;
+  border-radius: var(--mtrl-sys-shape-corner-medium);
+  background: var(--mtrl-sys-color-surface-container-low);
+  color: var(--mtrl-sys-color-on-surface-variant);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  text-align: start;
+  word-break: break-word;
+  /* 长报错自己滚，别把版面撑开 */
+  max-height: 6.4em;
+  overflow-y: auto;
+}
+@media (max-width: 600px) {
+.badge[data-v-120cb440] {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 24px;
+}
+.badge svg[data-v-120cb440] {
+    width: 48px;
+    height: 48px;
+}
+.title[data-v-120cb440] {
+    font-size: 1.5rem;
+}
+.description[data-v-120cb440] {
+    font-size: 0.875rem;
+}
+}
+</style><style type="text/css" data-vite-dev-id="/Users/lichenghao/Linghai Go/src/App.vue?vue&amp;type=style&amp;index=0&amp;scoped=7a7a37b1&amp;lang.css">
+.shell[data-v-7a7a37b1] {
+  display: flex;
+  height: 100%;
+  background: var(--mtrl-sys-color-surface);
+}
+.pane[data-v-7a7a37b1] {
+  position: relative; /* 顶栏内部是 absolute 定位，需要最近的定位祖先 */
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 连接失败画面铺满整个视口，压住抽屉和顶栏 */
+.disconnect-screen[data-v-7a7a37b1] {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+
+/* 绑定玩家对话框里的表单 */
+.bind-form[data-v-7a7a37b1] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* 对话框内容区默认不撑宽，给下拉一个能看清长名字的宽度 */
+  min-width: min(320px, 72vw);
+  padding-top: 8px;
+}
+.bind-hint[data-v-7a7a37b1] {
+  margin: 0;
+  color: var(--mtrl-sys-color-on-surface-variant);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.bind-hint.is-empty[data-v-7a7a37b1] {
+  color: var(--mtrl-sys-color-error);
+}
+.topbar[data-v-7a7a37b1] {
+  flex: none;
+}
+
+/* 顶栏左侧：菜单图标 + 当前线路名 */
+.line-name[data-v-7a7a37b1] {
+  margin-inline-start: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--mtrl-sys-color-on-surface);
+}
+
+/* 顶栏正中：绝对定位压在 app bar 上，与布局宽度无关 */
+.bar-center[data-v-7a7a37b1] {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  transform: translateX(-50%);
+  z-index: 51;
+  /* 只读：不进入点击 / 悬停反馈 */
+  pointer-events: none;
+}
+
+/* 太窄时顶栏放不下三颗按钮，隐藏掉这组只读信息，保证标题和操作不被挤 */
+@media (max-width: 700px) {
+.bar-center[data-v-7a7a37b1] {
+    display: none;
+}
+}
+.page[data-v-7a7a37b1] {
+  flex: 1;
+  overflow-y: auto;
+  /* 顶部留出顶栏（small = 64dp）的高度，内容从顶栏下方开始 */
+  padding: 80px 32px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.hero[data-v-7a7a37b1] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 68ch;
+}
+.hero-title[data-v-7a7a37b1] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero h1[data-v-7a7a37b1] {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.line-chip[data-v-7a7a37b1] {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: var(--mtrl-sys-shape-corner-full);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.hero p[data-v-7a7a37b1] {
+  margin: 0;
+  color: var(--mtrl-sys-color-on-surface-variant);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+/* 服务器概况条：状态灯 + health 字段 + 更新时间 */
+.status[data-v-7a7a37b1] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  border-radius: var(--mtrl-sys-shape-corner-large);
+  background: var(--mtrl-sys-color-surface-container-low);
+  color: var(--mtrl-sys-color-on-surface-variant);
+  font-size: 0.8125rem;
+}
+.status strong[data-v-7a7a37b1] {
+  color: var(--mtrl-sys-color-on-surface);
+  font-size: 0.875rem;
+}
+.status-dot[data-v-7a7a37b1] {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--mtrl-sys-shape-corner-full);
+  background: var(--mtrl-sys-color-outline);
+}
+.status-dot.is-online[data-v-7a7a37b1] {
+  background: var(--mtrl-sys-color-success);
+}
+.status-dot.is-offline[data-v-7a7a37b1] {
+  background: var(--mtrl-sys-color-error);
+}
+
+/* 把更新时间和刷新按钮推到右边 */
+.status-updated[data-v-7a7a37b1] {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 站序 / 在途列车这类内容块 */
+.block[data-v-7a7a37b1] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.block-title[data-v-7a7a37b1] {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  color: var(--mtrl-sys-color-on-surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.block-count[data-v-7a7a37b1] {
+  color: var(--mtrl-sys-color-on-surface-variant);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.stops[data-v-7a7a37b1] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stop[data-v-7a7a37b1] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 6px;
+  border: 1px solid transparent;
+  border-radius: var(--mtrl-sys-shape-corner-full);
+  background: var(--mtrl-sys-color-surface-container-low);
+  font-size: 0.875rem;
+}
+
+/* 换乘站描一圈边，和普通站区分开 */
+.stop.is-interchange[data-v-7a7a37b1] {
+  border-color: var(--mtrl-sys-color-outline-variant);
+}
+
+/* 列车正停在这一站 */
+.stop.is-current[data-v-7a7a37b1] {
+  background: var(--mtrl-sys-color-primary-container);
+  color: var(--mtrl-sys-color-on-primary-container);
+  font-weight: 600;
+}
+.stop-index[data-v-7a7a37b1] {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 4px;
+  border-radius: var(--mtrl-sys-shape-corner-full);
+  background: var(--mtrl-sys-color-surface-container-highest);
+  color: var(--mtrl-sys-color-on-surface-variant);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+}
+.stop.is-current .stop-index[data-v-7a7a37b1] {
+  background: transparent;
+  color: inherit;
+}
+.stop-tag[data-v-7a7a37b1] {
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--mtrl-sys-color-surface-container-highest);
+  color: var(--mtrl-sys-color-on-surface-variant);
+  font-size: 0.6875rem;
+}
+.stop-tag.is-live[data-v-7a7a37b1] {
+  background: transparent;
+  color: inherit;
+}
+.trains[data-v-7a7a37b1] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.train[data-v-7a7a37b1] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--mtrl-sys-shape-corner-large);
+  background: var(--mtrl-sys-color-surface-container-low);
+  font-size: 0.875rem;
+}
+.train-state[data-v-7a7a37b1] {
+  flex: none;
+  /* 倒计时长度不一，给个下限让右侧文字列对得齐 */
+  min-width: 6em;
+  padding: 2px 8px;
+  border-radius: var(--mtrl-sys-shape-corner-full);
+  background: var(--mtrl-sys-color-surface-container-highest);
+  color: var(--mtrl-sys-color-on-surface-variant);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+.train-state.is-open[data-v-7a7a37b1] {
+  background: var(--mtrl-sys-color-success);
+  color: var(--mtrl-sys-color-on-success);
+}
+.train-route[data-v-7a7a37b1] {
+  flex: 1;
+  min-width: 0;
+}
+.train-route i[data-v-7a7a37b1] {
+  margin: 0 6px;
+  color: var(--mtrl-sys-color-on-surface-variant);
+  font-style: normal;
+}
+.train-meta[data-v-7a7a37b1] {
+  flex: none;
+  color: var(--mtrl-sys-color-on-surface-variant);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.empty[data-v-7a7a37b1] {
+  margin: 0;
+  padding: 20px;
+  border-radius: var(--mtrl-sys-shape-corner-large);
+  background: var(--mtrl-sys-color-surface-container-low);
+  color: var(--mtrl-sys-color-on-surface-variant);
+  font-size: 0.875rem;
+}
+.grid[data-v-7a7a37b1] {
+  display: grid;
+  /* auto-fit：卡片少的时候铺满整行，不留空轨道 */
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.card[data-v-7a7a37b1] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border-radius: var(--mtrl-sys-shape-corner-large);
+  background: var(--mtrl-sys-color-surface-container-low);
+  transition: background-color 0.2s ease;
+}
+.card[data-v-7a7a37b1]:hover {
+  background: var(--mtrl-sys-color-surface-container);
+}
+.card h2[data-v-7a7a37b1] {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.card p[data-v-7a7a37b1] {
+  margin: 0;
+  color: var(--mtrl-sys-color-on-surface-variant);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+</style></head>
+  <body style="overflow: hidden;">
+    <div id="app" data-v-app=""><div data-v-7a7a37b1="" class="shell"><m-navigation-drawer data-v-1bd1924c="" data-v-7a7a37b1="" open="" headline="Linghai Go" class=""><!-- 分组标题是静态标签（type="section"＋没有子项），点了不会折叠 --><m-navigation-drawer-item data-v-1bd1924c="" type="section" label="城内地铁"></m-navigation-drawer-item><m-navigation-drawer-item data-v-1bd1924c="" label="地铁 1 号线" icon="&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h12v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-4-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-6H6V6h5v5zm5.5 6c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6h-5V6h5v5z&quot;/&gt;&lt;/svg&gt;" value="line1"></m-navigation-drawer-item><m-navigation-drawer-item data-v-1bd1924c="" label="地铁 2 号线" icon="&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h12v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-4-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-6H6V6h5v5zm5.5 6c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6h-5V6h5v5z&quot;/&gt;&lt;/svg&gt;" value="line2"></m-navigation-drawer-item><m-navigation-drawer-item data-v-1bd1924c="" label="地铁 3 号线" icon="&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h12v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-4-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-6H6V6h5v5zm5.5 6c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6h-5V6h5v5z&quot;/&gt;&lt;/svg&gt;" value="line3"></m-navigation-drawer-item><m-navigation-drawer-item data-v-1bd1924c="" label="地铁 4 号线" icon="&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h12v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-4-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-6H6V6h5v5zm5.5 6c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6h-5V6h5v5z&quot;/&gt;&lt;/svg&gt;" value="line4"></m-navigation-drawer-item><m-navigation-drawer-item data-v-1bd1924c="" label="地铁 5 号线" icon="&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h12v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-4-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-6H6V6h5v5zm5.5 6c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6h-5V6h5v5z&quot;/&gt;&lt;/svg&gt;" value="line5"></m-navigation-drawer-item><m-navigation-drawer-item data-v-1bd1924c="" label="地铁 6 号线" icon="&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h12v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-4-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-6H6V6h5v5zm5.5 6c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6h-5V6h5v5z&quot;/&gt;&lt;/svg&gt;" value="line6"></m-navigation-drawer-item><m-navigation-drawer-item data-v-1bd1924c="" label="地铁 7 号线" icon="&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h12v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-4-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-6H6V6h5v5zm5.5 6c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6h-5V6h5v5z&quot;/&gt;&lt;/svg&gt;" value="line7"></m-navigation-drawer-item><m-navigation-drawer-item data-v-1bd1924c="" label="地铁 8 号线" icon="&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h12v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-4-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-6H6V6h5v5zm5.5 6c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6h-5V6h5v5z&quot;/&gt;&lt;/svg&gt;" value="line8"></m-navigation-drawer-item><m-navigation-drawer-item data-v-1bd1924c="" type="section" label="社区"></m-navigation-drawer-item><m-navigation-drawer-item data-v-1bd1924c="" label="消息" icon="&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z&quot;/&gt;&lt;/svg&gt;" badge="3" value="inbox"></m-navigation-drawer-item><m-navigation-drawer-item data-v-1bd1924c="" label="我的" icon="&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z&quot;/&gt;&lt;/svg&gt;" value="me"></m-navigation-drawer-item></m-navigation-drawer><div data-v-7a7a37b1="" class="pane"><m-top-app-bar data-v-7a7a37b1="" type="small" class="topbar"><m-icon-button data-v-7a7a37b1="" icon="&lt;svg viewBox=&quot;0 -960 960 960&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M120-240v-80h520v80H120Zm664-40L584-480l200-200 56 56-144 144 144 144-56 56ZM120-440v-80h400v80H120Zm0-200v-80h520v80H120Z&quot;/&gt;&lt;/svg&gt;" aria-expanded="true" aria-label="收起导航栏" slot="leading" data-mtrl-icon-button=""></m-icon-button><span data-v-7a7a37b1="" class="line-name" slot="leading">地铁 1 号线</span><m-button data-v-7a7a37b1="" variant="text" slot="trailing">绑定玩家</m-button><m-button data-v-7a7a37b1="" variant="text" slot="trailing">浅色</m-button></m-top-app-bar><!-- 顶栏正中：连接式按钮组，纯展示（inert = 不可点击、不可聚焦的只读状态） --><div data-v-7a7a37b1="" class="bar-center" inert=""><m-button-group data-v-7a7a37b1="" variant="tonal" kind="connected" selection="single" size="s" aria-label="行车信息（只读）"><m-button-group-item data-v-7a7a37b1="" icon="&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z&quot;/&gt;&lt;/svg&gt;" label="当前站 钟楼" selected="" value="current"></m-button-group-item><m-button-group-item data-v-7a7a37b1="" label="下一站 中央广场" value="next"></m-button-group-item><m-button-group-item data-v-7a7a37b1="" label="首班 05:50 / 末班 23:40" value="runs"></m-button-group-item></m-button-group></div><main data-v-7a7a37b1="" class="page"><!-- 地铁页：线路、站序、在途列车、服务器概况全部来自 /api/v1/* --><header data-v-7a7a37b1="" class="hero"><div data-v-7a7a37b1="" class="hero-title"><span data-v-7a7a37b1="" class="line-chip" style="background: rgb(228, 0, 43);">1</span><h1 data-v-7a7a37b1="">旧港区 ⇄ 霓虹塔</h1></div><p data-v-7a7a37b1="">列车 · 共 5 座车站 · 全长 18.4 km</p></header><!-- 服务器概况：health 接口直出；悬停看完整自检信息 --><section data-v-7a7a37b1="" class="status" title="连不上 http://192.168.1.115:35377/api/v1/health：这个端口没有返回模组的 JSON。请确认填的是模组的 HTTP 端口（config/mtrapisharetoweb.json 里的 port，不是游戏端口）、端口已对外放行，且 CORS 允许当前页面来源"><span data-v-7a7a37b1="" class="status-dot is-offline"></span><strong data-v-7a7a37b1="">离线</strong><!--v-if--><span data-v-7a7a37b1="" class="status-updated">更新于 —</span><m-button data-v-7a7a37b1="" variant="text">刷新</m-button></section><!-- 站序：换乘站、列车所在站都标出来 --><section data-v-7a7a37b1="" class="block"><h2 data-v-7a7a37b1="" class="block-title"> 站序 <span data-v-7a7a37b1="" class="block-count">5 站</span></h2><ol data-v-7a7a37b1="" class="stops"><li data-v-7a7a37b1="" class="stop"><span data-v-7a7a37b1="" class="stop-index">1</span><span data-v-7a7a37b1="" class="stop-name">旧港区</span><!--v-if--></li><li data-v-7a7a37b1="" class="stop"><span data-v-7a7a37b1="" class="stop-index">2</span><span data-v-7a7a37b1="" class="stop-name">钟楼</span><!--v-if--></li><li data-v-7a7a37b1="" class="stop"><span data-v-7a7a37b1="" class="stop-index">3</span><span data-v-7a7a37b1="" class="stop-name">中央广场</span><!--v-if--></li><li data-v-7a7a37b1="" class="stop"><span data-v-7a7a37b1="" class="stop-index">4</span><span data-v-7a7a37b1="" class="stop-name">大学城</span><!--v-if--></li><li data-v-7a7a37b1="" class="stop"><span data-v-7a7a37b1="" class="stop-index">5</span><span data-v-7a7a37b1="" class="stop-name">霓虹塔</span><!--v-if--></li></ol></section><!-- 即将到站：聚合帧里各站的到站信息，只取本线，按剩余秒数排序 --><!--v-if--><!-- 在途列车：rides 接口 3 秒一刷 --><section data-v-7a7a37b1="" class="block"><h2 data-v-7a7a37b1="" class="block-title"> 在途列车 <span data-v-7a7a37b1="" class="block-count">0 列</span></h2><p data-v-7a7a37b1="" class="empty">这条线上现在没有列车在运行</p></section></main></div><!-- 连不上模组时整屏接管；detail 里带上真实报错，方便定位是端口错还是服务没起 --><div data-v-120cb440="" data-v-7a7a37b1="" class="disconnect disconnect-screen" role="alert" aria-live="assertive"><!-- 警告图标：三角形感叹号，外圈用 error-container 垫一层，避免大红块太抢眼 --><div data-v-120cb440="" class="badge" aria-hidden="true"><svg data-v-120cb440="" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path data-v-120cb440="" d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"></path></svg></div><h1 data-v-120cb440="" class="title">服务不可用</h1><p data-v-120cb440="" class="description">游戏主服务器未启动或者已关闭 ApiShareToWeb 服务，请联系服务器维护人员。</p><!-- 排查线索：把真实报错原样带出来，免得只看到「不可用」无从下手 --><code data-v-120cb440="" class="detail">连不上 http://192.168.1.115:35377/api/v1/health：这个端口没有返回模组的 JSON。请确认填的是模组的 HTTP 端口（config/mtrapisharetoweb.json 里的 port，不是游戏端口）、端口已对外放行，且 CORS 允许当前页面来源</code></div><!-- 绑定玩家：下拉列表直接来自聚合帧的在线玩家 --><m-dialog data-v-7a7a37b1="" headline="绑定玩家" subtitle="选择一位玩家，之后顶栏和站序都跟着他的乘车状态走" open=""><div data-v-7a7a37b1="" class="bind-form"><m-select data-v-7a7a37b1="" label="玩家" disabled=""></m-select><p data-v-7a7a37b1="" class="bind-hint is-empty"> 当前没有在线玩家，等有人进入服务器后再试。 </p></div><m-button data-v-7a7a37b1="" variant="text" disabled="" slot="actions">解除绑定</m-button><m-button data-v-7a7a37b1="" variant="text" slot="actions">取消</m-button><m-button data-v-7a7a37b1="" variant="filled" disabled="" slot="actions">绑定</m-button></m-dialog></div></div>
+    <script type="module" src="/src/main.ts?t=1797072679542"></script>
+  
+
+<script src="http://localhost:5173/@id/virtual:vue-devtools-path:overlay/devtools-overlay.mjs" type="module"></script><div id="vue-inspector-container" data-v-app=""><div data-v-31d1379f="" data-v-inspector-ignore="true"><!--v-if--><!-- Overlay --><!--v-if--></div></div><div id="__vue-devtools-container__" data-v-inspector-ignore="true" data-v-app=""><div data-v-381d7971="" class="vue-devtools__anchor vue-devtools__anchor--hide" style="left: 640px; top: 693px; --vue-devtools-widget-bg: #121212; --vue-devtools-widget-fg: #F5F5F5; --vue-devtools-widget-border: #3336; --vue-devtools-widget-shadow: rgba(0,0,0,0.3);"><div data-v-381d7971="" class="vue-devtools__anchor--glowing" style=""></div><div data-v-381d7971="" class="vue-devtools__panel" style="transform: translate(-50%, calc(-50% + 15px)); border-bottom-left-radius: 0px; border-bottom-right-radius: 0px;"><div data-v-381d7971="" class="vue-devtools__anchor-btn panel-entry-btn" title="Toggle Vue DevTools" aria-label="Toggle devtools panel" style="filter: saturate(0);"><svg data-v-381d7971="" viewBox="0 0 256 198" fill="none" xmlns="http://www.w3.org/2000/svg"><path data-v-381d7971="" fill="#41B883" d="M204.8 0H256L128 220.8L0 0h97.92L128 51.2L157.44 0h47.36Z"></path><path data-v-381d7971="" fill="#41B883" d="m0 0l128 220.8L256 0h-51.2L128 132.48L50.56 0H0Z"></path><path data-v-381d7971="" fill="#35495E" d="M50.56 0L128 133.12L204.8 0h-47.36L128 51.2L97.92 0H50.56Z"></path></svg></div><div data-v-381d7971="" class="vue-devtools__panel-content vue-devtools__panel-divider"></div><div data-v-381d7971="" class="vue-devtools__anchor-btn vue-devtools__panel-content vue-devtools__inspector-button" title="Toggle Component Inspector"><svg data-v-381d7971="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="height: 1.1em; width: 1.1em; opacity: 0.5;"><g data-v-381d7971="" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle data-v-381d7971="" cx="12" cy="12" r=".5" fill="currentColor"></circle><path data-v-381d7971="" d="M5 12a7 7 0 1 0 14 0a7 7 0 1 0-14 0m7-9v2m-9 7h2m7 7v2m7-9h2"></path></g></svg></div></div><div data-v-399f5059="" data-v-381d7971="" class="vue-devtools-frame" style="z-index: -1; pointer-events: auto; width: min(80vw, -48px + 100vw); height: min(60vh, -48px + 100vh); left: 0px; transform: translate(-50%, 0px); bottom: 0px; display: none;"><div data-v-399f5059="" class="vue-devtools-resize vue-devtools-resize--horizontal" style="top: 0px;"></div><div data-v-399f5059="" class="vue-devtools-resize vue-devtools-resize--horizontal" style="bottom: 0px; display: none;"></div><div data-v-399f5059="" class="vue-devtools-resize vue-devtools-resize--vertical" style="left: 0px;"></div><div data-v-399f5059="" class="vue-devtools-resize vue-devtools-resize--vertical" style="right: 0px;"></div><div data-v-399f5059="" class="vue-devtools-resize vue-devtools-resize-corner" style="top: 0px; left: 0px; cursor: nwse-resize;"></div><div data-v-399f5059="" class="vue-devtools-resize vue-devtools-resize-corner" style="top: 0px; right: 0px; cursor: nesw-resize;"></div><div data-v-399f5059="" class="vue-devtools-resize vue-devtools-resize-corner" style="bottom: 0px; left: 0px; cursor: nesw-resize; display: none;"></div><div data-v-399f5059="" class="vue-devtools-resize vue-devtools-resize-corner" style="bottom: 0px; right: 0px; cursor: nwse-resize; display: none;"></div></div></div></div></body></html>
